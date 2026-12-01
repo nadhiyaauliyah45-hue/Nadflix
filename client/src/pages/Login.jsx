@@ -50,7 +50,14 @@ export default function Login() {
       await auth(isRegister ? "register" : "login", form);
       navigate("/home");
     } catch (err) {
-      setError(err.response?.data?.message || t("login.netError"));
+      // Tampilkan pesan dari server; jika server membalas tanpa pesan,
+      // sertakan kode HTTP agar penyebabnya mudah dilacak.
+      setError(
+        err.response?.data?.message ||
+          (err.response
+            ? `${t("login.netError")} (HTTP ${err.response.status})`
+            : t("login.netError"))
+      );
     } finally {
       setBusy(false);
     }
