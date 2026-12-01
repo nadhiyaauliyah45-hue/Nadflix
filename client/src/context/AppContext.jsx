@@ -39,7 +39,9 @@ export function AppProvider({ children }) {
     api
       .get("/auth/me")
       .then((res) => setUser(res.data))
-      .catch(() => localStorage.removeItem("nf-token"))
+      .catch((err) => {
+        if (err.response?.status === 401) localStorage.removeItem("nf-token");
+      })
       .finally(() => setReady(true));
   }, []);
 
