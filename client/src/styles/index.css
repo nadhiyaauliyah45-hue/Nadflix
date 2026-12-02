@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Responsive layout foundation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+
 /* ---------- Tema ---------- */
 :root {
   --bg: #f5f2ed;
