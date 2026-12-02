@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Sun, Moon, Languages, LogOut } from "lucide-react";
@@ -16,35 +17,40 @@ export default function Navbar() {
   const isAdmin = ["admin", "superadmin"].includes(user?.role);
 
   const linkClass = ({ isActive }) =>
-    `border-b-2 py-1 text-lg font-semibold transition ${
+    `whitespace-nowrap border-b-2 py-1 text-sm font-semibold transition sm:text-base ${
       isActive
         ? "border-gold text-tx"
         : "border-transparent text-tx2 hover:text-tx"
     }`;
 
   const iconButton =
-    "grid h-12 place-items-center rounded-full border border-bd bg-card " +
-    "transition hover:shadow-[0_0_18px_var(--gold)]";
+    "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-bd bg-card transition hover:shadow-[0_0_18px_var(--gold)] sm:h-11 sm:w-11";
 
   return (
     <nav
       className={[
-        "sticky top-0 z-20 flex flex-wrap items-center gap-x-8 gap-y-3",
-        "border-b border-bd bg-bg px-[5vw] transition-all",
-        scrolled ? "py-2" : "py-4",
+        "sticky top-0 z-20 flex w-full min-w-0 flex-col items-center gap-3",
+        "border-b border-bd bg-bg px-4 transition-all sm:flex-row sm:justify-between sm:px-[5vw]",
+        scrolled ? "py-2" : "py-3 sm:py-4",
       ].join(" ")}
     >
-      <Link to="/home" aria-label="NADFLIX">
+      {/* Logo */}
+      <Link
+        to="/home"
+        aria-label="NADFLIX"
+        className="flex shrink-0 items-center"
+      >
         <img
           src="/logo.png"
           alt="NADFLIX"
-          className={`transition-all ${scrolled ? "h-10" : "h-14"} ${
-            theme === "light" ? "brightness-75 saturate-150" : ""
-          }`}
+          className={`w-auto transition-all ${
+            scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"
+          } ${theme === "light" ? "brightness-75 saturate-150" : ""}`}
         />
       </Link>
 
-      <div className="ml-auto flex flex-wrap items-center justify-end gap-x-6 gap-y-3">
+      {/* Navigation and controls */}
+      <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:w-auto sm:justify-end sm:gap-x-5">
         <NavLink to="/home" className={linkClass}>
           {t("nav.home")}
         </NavLink>
@@ -63,33 +69,28 @@ export default function Navbar() {
           onClick={() => setLang(lang === "id" ? "en" : "id")}
           aria-label={t("lang.switch")}
           title={t("lang.switch")}
-          className={`${iconButton} gap-2 px-4 text-base`}
+          className={`${iconButton} flex items-center gap-1 px-2`}
         >
-          <span className="flex items-center gap-2">
-            <Languages size={20} />
-            <span className="font-mono text-sm">{lang.toUpperCase()}</span>
-          </span>
+          <Languages size={19} />
+          <span className="font-mono text-xs">{lang.toUpperCase()}</span>
         </button>
 
         <button
           onClick={toggle}
           aria-label={t("theme.toggle")}
           title={t("theme.toggle")}
-          className={`${iconButton} w-12`}
+          className={iconButton}
         >
-          {theme === "dark" ? <Sun size={22} /> : <Moon size={22} />}
+          {theme === "dark" ? <Sun size={21} /> : <Moon size={21} />}
         </button>
 
         <button
           onClick={logout}
-          className={[
-            "flex items-center gap-2 text-lg font-semibold text-tx2",
-            "transition hover:text-tx",
-          ].join(" ")}
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-tx2 transition hover:text-tx"
         >
-          <LogOut size={20} />
+          <LogOut size={18} />
           <span>{t("nav.logout")}</span>
-          <span className="hidden text-sm font-normal md:inline">
+          <span className="hidden text-xs font-normal lg:inline">
             ({user?.name})
           </span>
         </button>
